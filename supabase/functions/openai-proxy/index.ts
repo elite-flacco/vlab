@@ -275,7 +275,7 @@ async function generateChatResponse(apiKey: string, messages: ChatMessage[]): Pr
       "Authorization": `Bearer ${apiKey}`,
     },
     body: JSON.stringify({
-      model: "gpt-5-mini",
+      model: "gpt-6.1-terra",
       input: [
         {
           role: "system",
@@ -319,7 +319,7 @@ async function generateIdeaSummary(apiKey: string, chatHistory: ChatMessage[]): 
       "Authorization": `Bearer ${apiKey}`,
     },
     body: JSON.stringify({
-      model: "gpt-5-mini",
+      model: "gpt-6.1-terra",
       input: [
         {
           role: "system",
@@ -353,7 +353,7 @@ async function generatePRD(apiKey: string, ideaSummary: string): Promise<string>
       "Authorization": `Bearer ${apiKey}`,
     },
     body: JSON.stringify({
-      model: "gpt-5-mini",
+      model: "gpt-6.1-terra",
       input: [
         {
           role: "system",
@@ -400,7 +400,7 @@ async function generateRoadmap(apiKey: string, prdContent: string): Promise<any[
       "Authorization": `Bearer ${apiKey}`,
     },
     body: JSON.stringify({
-      model: "gpt-5-mini",
+      model: "gpt-6.1-terra",
       input: [
         {
           role: "system",
@@ -621,7 +621,7 @@ async function generateTasks(apiKey: string, prdContent: string, roadmapItems: a
       "Authorization": `Bearer ${apiKey}`,
     },
     body: JSON.stringify({
-      model: "gpt-5-mini",
+      model: "gpt-6.1-terra",
       input: [
         {
           role: "system",
@@ -757,7 +757,7 @@ async function generateDesignTasks(apiKey: string, feedbackText: string): Promis
       "Authorization": `Bearer ${apiKey}`,
     },
     body: JSON.stringify({
-      model: "gpt-5-mini",
+      model: "gpt-6.1-terra",
       input: [
         {
           role: "system",
@@ -868,7 +868,7 @@ async function generateDesignTasksFromImage(apiKey: string, imageData: string, m
       "Authorization": `Bearer ${apiKey}`,
     },
     body: JSON.stringify({
-      model: "gpt-5-mini",
+      model: "gpt-6.1-terra",
       input: [
         {
           role: "system",
@@ -1012,7 +1012,7 @@ async function generateDeploymentChecklist(apiKey: string, platforms: string[], 
       "Authorization": `Bearer ${apiKey}`,
     },
     body: JSON.stringify({
-      model: "gpt-5-mini",
+      model: "gpt-6.1-terra",
       input: [
         {
           role: "system",

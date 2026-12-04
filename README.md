@@ -340,3 +340,7 @@ For support and questions:
 ---
 
 Built with ❤️ for the solo builder community.
+
+## Model retirement migration (December 2026)
+
+The Supabase `openai-proxy` Edge Function uses `gpt-6.1-terra`. Deploy the Edge Function after pulling this update (`supabase functions deploy openai-proxy`); a frontend deployment alone does not publish the function. No model environment variable is required.
