@@ -63,7 +63,6 @@ Check it out at [https://v-lab.dev](https://v-lab.dev).
 - **Authentication**: Supabase Auth with anonymous user support
 - **Icons**: Lucide React
 - **State Management**: Zustand with persistence
-- **Form Handling**: React Hook Form
 - **Drag & Drop**: react-beautiful-dnd
 - **Date Handling**: date-fns
 - **Markdown Rendering**: react-markdown
@@ -72,8 +71,8 @@ Check it out at [https://v-lab.dev](https://v-lab.dev).
 
 ### 📋 Prerequisites
 
-- Node.js 18+
-- npm or yarn
+- Node.js `^20.19.0 || >=22.12.0` (see `.nvmrc`)
+- npm
 - Supabase account
 
 ### 🛠️ Installation
@@ -81,7 +80,7 @@ Check it out at [https://v-lab.dev](https://v-lab.dev).
 1. Clone the repository:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/elite-flacco/vlab.git
 cd vlab
 ```
 
@@ -120,13 +119,15 @@ To enable GitHub integration for task-to-issue creation:
 4. Configure `GITHUB_CLIENT_SECRET` in your Supabase Edge Functions environment
 5. Required OAuth scopes: `repo`, `user:email`
 
-6. Run database migrations:
+### 🗄️ Database and local server
+
+1. Run database migrations:
 
 ```bash
 # Apply the migrations in your Supabase dashboard or using the CLI
 ```
 
-7. Start the development server:
+2. Start the development server:
 
 ```bash
 npm run dev
@@ -194,23 +195,32 @@ VLab supports full functionality for anonymous users without requiring registrat
 src/
 ├── components/          # Reusable UI components
 │   ├── Auth/           # Authentication components
+│   ├── Community/      # Community posts, comments, and profiles
+│   ├── ErrorBoundary/  # Application error boundary
 │   ├── GitHub/         # GitHub integration components
 │   ├── Kickoff/        # AI-powered project setup
 │   ├── Layout/         # App layout components
 │   ├── PRD/            # PRD-specific components (including versioning)
 │   ├── Projects/       # Project management components
+│   ├── Settings/       # Settings page sections
 │   ├── Workspace/      # Workspace module components
 │   └── common/         # Shared utility components
 ├── lib/                # Utility libraries
+│   ├── analytics.ts    # Google Analytics helpers
+│   ├── communityApi.ts # Community Edge Function client
+│   ├── deploymentTemplates.ts # Deployment checklist templates
 │   ├── github.ts       # GitHub API integration and OAuth
-│   ├── openai.ts       # OpenAI API integration
+│   ├── openai.ts       # OpenAI proxy client
 │   ├── supabase.ts     # Database operations
 │   └── utils.ts        # General utilities
 ├── pages/              # Main application pages
 │   ├── modules/        # Individual module detail views
+│   ├── auth/           # GitHub OAuth callback
 │   ├── Community.tsx   # Community hub
 │   ├── Dashboard.tsx   # User dashboard
+│   ├── GlobalScratchpad.tsx
 │   ├── KickoffFlow.tsx # AI-powered project setup
+│   ├── Landing.tsx     # Public landing and sign-in
 │   ├── Workspace.tsx   # Main workspace view
 │   └── Settings.tsx    # User settings
 ├── stores/             # State management
@@ -219,6 +229,8 @@ src/
 │   └── themeStore.ts   # Theme management state
 └── types/              # TypeScript type definitions
 ```
+
+Supabase SQL lives in `supabase/migrations/`. Edge Functions live in `supabase/functions/`.
 
 ## 🔌 API Integration
 
@@ -245,8 +257,6 @@ VLab integrates with OpenAI for:
 #### Development
 
 - `npm run dev` - Start development server with hot reload
-- `npm run dev:full` - Run both frontend dev server and backend server concurrently
-- `npm run server` - Run backend Express server only (for API proxying)
 
 #### Build & Preview
 
@@ -259,6 +269,7 @@ VLab integrates with OpenAI for:
 - `npm run lint:fix` - Auto-fix ESLint issues where possible
 - `npm run lint:check` - Run ESLint in quiet mode for CI/CD
 - `npm run typecheck` - Run TypeScript type checking without emitting files
+- `npm run knip` - Fail on unused files, exports, and dependencies
 
 #### Formatting
 
@@ -291,11 +302,13 @@ VLab implements comprehensive security measures:
 
 Automated workflows for continuous integration and delivery:
 
-- **CI Pipeline** (`.github/workflows/ci.yml`) - Runs linting, type checking, and builds on every push
+- **CI Pipeline** (`.github/workflows/ci.yml`) - Runs type checking, linting, knip, format checks, and production builds
 - **Claude Code Assistant** (`.github/workflows/cc-assistant.yml`) - AI-powered code reviews and suggestions
 - **Auto-review** (`.github/workflows/cc-auto-review.yml`) - Automated PR reviews
-- **Changelog Bot** (`.github/workflows/changelogbot.yml`) - Automatically maintains changelog
-- **Dependabot Auto-merge** (`.github/workflows/auto-merge-dependabot.yml`) - Automatically merges dependency updates
+- **README updates** (`.github/workflows/changelogbot.yml`) - Weekly README update workflow
+- **Dependabot Auto-merge** (`.github/workflows/auto-merge-dependabot.yml`) - Automatically merges dependency updates after CI
+
+There is no automated test suite.
 
 ## 🚢 Deployment
 
@@ -322,12 +335,8 @@ npm run build
 1. Fork the repository
 2. Create a feature branch
 3. Make your changes
-4. Add tests if applicable
+4. Run `npm run typecheck`, `npm run lint`, `npm run knip`, `npm run format:check`, and `npm run build`
 5. Submit a pull request
-
-## 📜 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
 
 ## 🆘 Support
 

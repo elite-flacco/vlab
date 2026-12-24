@@ -23,7 +23,7 @@ export interface GitHubRepository {
   };
 }
 
-export interface GitHubIssue {
+interface GitHubIssue {
   number: number;
   title: string;
   body?: string;
@@ -33,7 +33,7 @@ export interface GitHubIssue {
   updated_at: string;
 }
 
-export interface CreateIssueRequest {
+interface CreateIssueRequest {
   title: string;
   body?: string;
   assignees?: string[];
@@ -179,17 +179,6 @@ export const createGitHubClient = (token: string): GitHubAPIClient => {
   return new GitHubAPIClient(token);
 };
 
-// Parse repository full name into owner and repo
-export const parseRepoFullName = (
-  fullName: string
-): { owner: string; repo: string } => {
-  const [owner, repo] = fullName.split("/");
-  if (!owner || !repo) {
-    throw new Error(`Invalid repository full name: ${fullName}`);
-  }
-  return { owner, repo };
-};
-
 // Format task data for GitHub issue creation
 export const formatTaskAsIssue = (task: {
   title: string;
@@ -235,5 +224,3 @@ export const GITHUB_OAUTH_CONFIG = {
 export const validateGitHubConfig = (): boolean => {
   return Boolean(GITHUB_OAUTH_CONFIG.clientId);
 };
-
-export default GitHubAPIClient;
