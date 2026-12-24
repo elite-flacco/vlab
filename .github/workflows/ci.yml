@@ -14,12 +14,12 @@ on:
     branches: [main, develop]
 
 jobs:
-  lint-and-test:
+  lint-and-typecheck:
     runs-on: ubuntu-latest
 
     strategy:
       matrix:
-        node-version: [20.x, 22.x]
+        node-version: ["20.19.x", "22.x"]
 
     steps:
       - name: Checkout code
@@ -29,7 +29,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
-          cache: 'npm'
+          cache: "npm"
 
       - name: Install dependencies
         run: npm ci
@@ -40,12 +40,15 @@ jobs:
       - name: Run linter
         run: npm run lint
 
+      - name: Check unused files, exports, and dependencies
+        run: npm run knip
+
       - name: Check code formatting
         run: npm run format:check
 
   build:
     runs-on: ubuntu-latest
-    needs: lint-and-test
+    needs: lint-and-typecheck
 
     steps:
       - name: Checkout code
@@ -54,23 +57,26 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22.x'
-          cache: 'npm'
+          node-version: "22.x"
+          cache: "npm"
 
       - name: Install dependencies
         run: npm ci
 
       - name: Build application
+        env:
+          VITE_SUPABASE_URL: https://example.supabase.co
+          VITE_SUPABASE_ANON_KEY: ci-placeholder
         run: npm run build
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
           name: build-files
-          path: .next/
+          path: dist/
 
   auto-merge-dependabot:
-    needs: [lint-and-test, build]
+    needs: [lint-and-typecheck, build]
     if: >-
       github.event_name == 'pull_request' &&
       github.event.pull_request.user.login == 'dependabot[bot]' &&

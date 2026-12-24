@@ -26,7 +26,7 @@ export interface WorkspaceLayout {
   grid_config: GridConfig;
 }
 
-export interface ModuleConfig {
+interface ModuleConfig {
   id: string;
   type: ModuleType;
   position: Position;
@@ -35,17 +35,17 @@ export interface ModuleConfig {
   is_visible: boolean;
 }
 
-export interface Position {
+interface Position {
   x: number;
   y: number;
 }
 
-export interface Size {
+interface Size {
   width: number;
   height: number;
 }
 
-export interface GridConfig {
+interface GridConfig {
   columns: number;
   rows: number;
   gap: number;
@@ -103,7 +103,7 @@ export interface Prompt {
   updated_at: string;
 }
 
-export interface PromptVariable {
+interface PromptVariable {
   name: string;
   type: "text" | "number" | "boolean";
   default_value?: string | number | boolean;
@@ -171,21 +171,6 @@ export interface DeploymentItem {
   verification_notes: string;
   helpful_links: Array<{ title: string; url: string; description?: string }>;
   position: number;
-  created_at: string;
-  updated_at: string;
-}
-
-export interface Template {
-  id: string;
-  name: string;
-  description: string;
-  category: string;
-  tags: string[];
-  workspace_layout: WorkspaceLayout;
-  is_public: boolean;
-  user_id: string;
-  download_count: number;
-  rating: number;
   created_at: string;
   updated_at: string;
 }
